@@ -1,0 +1,188 @@
+.jec-partes {
+  min-inline-size: 0;
+  --jec-largura-controles-partes: 78px;
+}
+
+.jec-partes > details {
+  position: relative;
+}
+
+.jec-partes > details[open] > summary {
+  padding-inline-end: var(--jec-largura-controles-partes);
+}
+
+.jec-partes__controles {
+  position: absolute;
+  inset-block-start: var(--jec-espaco-relacionado);
+  inset-inline-end: var(--jec-espaco-modulo);
+}
+
+.jec-partes__controles,
+.jec-partes__acoes {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--jec-espaco-relacionado);
+}
+
+.jec-partes .jec-partes__conteudo {
+  justify-items: stretch;
+  gap: var(--jec-espaco-relacionado);
+}
+
+.jec-partes__grupos {
+  display: grid;
+  gap: var(--jec-espaco-relacionado);
+}
+
+.jec-partes__polo {
+  margin: 0;
+  font-size: var(--jec-texto-metadado);
+  font-weight: var(--jec-peso-semibold);
+}
+
+.jec-partes__polo:not(:first-of-type) {
+  margin-block-start: var(--jec-espaco-modulo);
+}
+
+.jec-partes__lista,
+.jec-partes__representantes {
+  display: grid;
+  gap: var(--jec-espaco-relacionado);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jec-partes__lista {
+  --jec-cor-polo: var(--jec-cor-polo-terceiro);
+  --jec-fundo-polo: var(--jec-fundo-polo-terceiro);
+}
+
+.jec-partes__lista--ativo {
+  --jec-cor-polo: var(--jec-cor-polo-ativo);
+  --jec-fundo-polo: var(--jec-fundo-polo-ativo);
+}
+
+.jec-partes__lista--passivo {
+  --jec-cor-polo: var(--jec-cor-polo-passivo);
+  --jec-fundo-polo: var(--jec-fundo-polo-passivo);
+}
+
+.jec-partes__item {
+  display: grid;
+  gap: var(--jec-espaco-relacionado);
+  padding-block: var(--jec-espaco-relacionado);
+  padding-inline-start: var(--jec-espaco-compacto);
+  border-inline-start: 3px solid var(--jec-cor-polo);
+  background: var(--jec-fundo-polo);
+}
+
+.jec-partes__linha-principal,
+.jec-partes__representante {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--jec-espaco-compacto);
+}
+
+.jec-partes__identidade {
+  display: grid;
+  grid-template-columns: var(--jec-icone) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--jec-espaco-compacto);
+  font-size: var(--jec-texto-parte);
+}
+
+.jec-partes__identidade strong {
+  color: var(--jec-cor-polo);
+  font-weight: var(--jec-peso-bold);
+  overflow-wrap: anywhere;
+}
+
+.jec-partes__metadados,
+.jec-partes__representantes {
+  margin-inline-start: calc(var(--jec-icone) + var(--jec-espaco-compacto));
+}
+
+.jec-partes__conteudo .jec-partes__metadados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jec-espaco-relacionado) var(--jec-espaco-modulo);
+  font-size: var(--jec-texto-metadado);
+}
+
+.jec-partes__nome-representante {
+  color: var(--jec-cor-nome-representante);
+  font-weight: var(--jec-peso-medium);
+  overflow-wrap: anywhere;
+}
+
+.jec-partes__oab {
+  font-size: var(--jec-texto-metadado);
+  text-align: end;
+}
+
+.jec-partes__simbolos {
+  position: absolute;
+}
+
+.jec-partes__tipo,
+.jec-partes__icone-acao svg {
+  display: block;
+  inline-size: var(--jec-icone);
+  block-size: var(--jec-icone);
+}
+
+.jec-partes__tipo svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.jec-partes__tipo {
+  position: relative;
+}
+
+.jec-partes__tipo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.jec-partes__tooltip {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  display: none;
+  inline-size: max-content;
+  padding: var(--jec-espaco-relacionado) var(--jec-espaco-compacto);
+  background: var(--jec-cor-texto);
+  color: white;
+  font-size: var(--jec-texto-metadado);
+}
+
+.jec-partes__tipo:is(:hover, :focus-visible):not([data-dica-fechada]) .jec-partes__tooltip {
+  display: block;
+}
+
+.jec-partes svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
+.jec-partes .jec-partes__icone-acao {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  padding: 0;
+}
+
+.jec-partes .jec-partes__historico {
+  vertical-align: middle;
+  border-color: transparent;
+  background: transparent;
+  color: var(--jec-cor-texto);
+}

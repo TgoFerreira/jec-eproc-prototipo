@@ -1,0 +1,22 @@
+.jec-retorno {
+  color: var(--jec-cor-texto);
+  overflow-wrap: anywhere;
+}
+
+.jec-retorno--erro {
+  border-inline-start: 2px solid var(--jec-cor-exclusao-hover);
+  padding-inline-start: var(--jec-espaco-modulo);
+}
+
+.jec-indicador-carregamento {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 160px;
+  margin-block-start: var(--jec-espaco-compacto);
+}
+
+.jec-divisoria {
+  margin: var(--jec-espaco-modulo) 0;
+  border: 0;
+  border-block-start: 1px solid var(--jec-borda-discreta);
+}

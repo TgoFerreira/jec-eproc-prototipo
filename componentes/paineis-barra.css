@@ -1,0 +1,137 @@
+.jec-barra {
+  anchor-name: --jec-faixa-paineis-barra;
+}
+
+.jec-painel-barra {
+  position-anchor: --jec-faixa-paineis-barra;
+  position-area: block-end span-all;
+  position-try-fallbacks: flip-block;
+  position-try-order: most-block-size;
+  align-self: start;
+  justify-self: stretch;
+  inline-size: auto;
+  max-inline-size: none;
+  max-block-size: 100%;
+  margin: 0 var(--jec-espaco-modulo);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px var(--jec-borda-discreta);
+}
+
+.jec-painel-barra:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.jec-painel-barra h2 {
+  margin: 0 0 var(--jec-espaco-modulo);
+  font-size: var(--jec-texto-principal);
+  font-weight: var(--jec-peso-semibold);
+}
+
+.jec-painel-barra__preferencias {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jec-painel-barra__preferencias li {
+  border-block-start: 1px solid var(--jec-borda-discreta);
+}
+
+.jec-painel-barra__preferencias button {
+  display: grid;
+  gap: var(--jec-espaco-relacionado);
+  inline-size: 100%;
+  border: 0;
+  padding: var(--jec-espaco-modulo) var(--jec-espaco-compacto);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.jec-painel-barra__preferencias button:hover strong {
+  text-decoration: underline;
+}
+
+.jec-painel-barra__preferencias button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.jec-painel-barra__retorno {
+  margin: var(--jec-espaco-modulo) 0;
+}
+
+.jec-painel-barra__retorno:empty {
+  position: absolute;
+  margin: 0;
+}
+
+:is(.jec-fluxo-preferencia__campos, .jec-painel-barra__edicao) label {
+  display: grid;
+  gap: var(--jec-espaco-compacto);
+  margin-block-start: var(--jec-espaco-modulo);
+}
+
+:is(.jec-fluxo-preferencia__campos, .jec-painel-barra__edicao) :is(select, textarea, input) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font: inherit;
+}
+
+.jec-painel-barra__consulta {
+  border-block-start: 1px solid var(--jec-borda-discreta);
+}
+
+.jec-painel-barra__consulta summary {
+  box-sizing: border-box;
+  min-block-size: 24px;
+  padding: var(--jec-espaco-modulo) var(--jec-espaco-compacto);
+  font-weight: var(--jec-peso-semibold);
+  cursor: pointer;
+}
+
+.jec-painel-barra__consulta summary:hover {
+  text-decoration: underline;
+}
+
+.jec-painel-barra__consulta summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.jec-painel-barra__consulta p {
+  margin: 0;
+  padding: var(--jec-espaco-relacionado) var(--jec-espaco-compacto) var(--jec-espaco-modulo);
+}
+
+#consulta-minutas .jec-painel-barra__consulta p {
+  white-space: pre-wrap;
+}
+
+.jec-painel-barra__edicao {
+  padding: 0 var(--jec-espaco-compacto) var(--jec-espaco-modulo);
+}
+
+.jec-painel-barra__metadados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jec-espaco-modulo) calc(2 * var(--jec-espaco-modulo));
+  margin: 0;
+  border-block-start: 1px solid var(--jec-borda-discreta);
+  padding: var(--jec-espaco-modulo) var(--jec-espaco-compacto);
+}
+
+.jec-painel-barra__metadados dt {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.jec-painel-barra__metadados dd {
+  margin: var(--jec-espaco-relacionado) 0 0;
+  font-weight: var(--jec-peso-semibold);
+}

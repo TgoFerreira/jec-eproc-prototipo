@@ -1,0 +1,89 @@
+.jec-aparencia {
+  box-sizing: border-box;
+  inset: auto 12px 48px auto;
+  inline-size: min(340px, calc(100% - 24px));
+  max-block-size: calc(100dvh - 60px);
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid var(--jec-borda-discreta);
+  border-radius: 12px;
+  background: var(--jec-fundo-consulta);
+  color: var(--jec-cor-texto);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+  font: var(--jec-texto-secundario) / var(--jec-altura-linha) var(--jec-fonte);
+}
+
+.jec-aparencia__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jec-aparencia h2 {
+  margin: 0;
+  font-size: var(--jec-texto-principal);
+}
+
+.jec-aparencia fieldset {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  margin: 12px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--jec-borda-discreta);
+  border-radius: var(--jec-raio-consulta);
+}
+
+.jec-aparencia legend {
+  font-weight: var(--jec-peso-semibold);
+}
+
+.jec-aparencia__campo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.jec-aparencia__campo label {
+  grid-column: 1 / -1;
+}
+
+.jec-aparencia :is(input, button) {
+  margin: 0;
+  min-inline-size: 0;
+  cursor: pointer;
+}
+
+.jec-aparencia input[type="color"] {
+  inline-size: 44px;
+  block-size: 28px;
+}
+
+.jec-aparencia output {
+  font-variant-numeric: tabular-nums;
+}
+
+.jec-aparencia button {
+  min-block-size: 28px;
+  padding-inline: 8px;
+  border: 1px solid var(--jec-borda-discreta);
+  border-radius: var(--jec-raio-consulta);
+  background: var(--jec-fundo-barra);
+  color: inherit;
+  font: inherit;
+}
+
+.jec-aparencia :is(input, button):focus-visible {
+  outline: 2px solid var(--jec-cor-minutar);
+  outline-offset: 2px;
+}
+
+.jec-painel-processual :is(.jec-partes__item, .jec-lembretes__item),
+.jec-painel-processual .jec-modulo-processual__conteudo button:not(.jec-partes__historico),
+.jec-painel-processual .jec-partes__controles button {
+  color: var(--jec-cor-texto);
+}
+

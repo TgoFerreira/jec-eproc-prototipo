@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estados de consulta | Protótipo JEC eproc</title>
+  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="componentes/barra-ferramentas.css">
+  <link rel="stylesheet" href="componentes/retornos.css">
+  <style>
+    body {
+      box-sizing: border-box;
+      max-inline-size: 480px;
+      margin: 0 auto;
+      padding: 16px;
+      background: var(--jec-fundo-consulta);
+      color: var(--jec-cor-texto);
+      font: var(--jec-texto-secundario) / var(--jec-altura-linha) var(--jec-fonte);
+    }
+
+    h1 {
+      font-size: var(--jec-texto-principal);
+    }
+
+    h2 {
+      font-size: var(--jec-texto-secundario);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Estados de uma consulta fictícia</h1>
+
+    <section aria-labelledby="titulo-carregamento" data-cmp="CMP-029">
+      <h2 id="titulo-carregamento">Carregamento</h2>
+      <button class="jec-barra__controle" type="button" disabled>Consultar</button>
+      <p class="jec-retorno" role="status">Carregando dados da consulta fictícia…</p>
+      <progress class="jec-indicador-carregamento" aria-label="Consulta fictícia em andamento"></progress>
+    </section>
+
+    <hr class="jec-divisoria" data-cmp="CMP-032">
+
+    <section aria-labelledby="titulo-sucesso">
+      <h2 id="titulo-sucesso">Sucesso</h2>
+      <p class="jec-retorno" role="status" data-cmp="CMP-033">Consulta fictícia concluída. Um registro encontrado.</p>
+    </section>
+
+    <section aria-labelledby="titulo-erro">
+      <h2 id="titulo-erro">Erro</h2>
+      <p class="jec-retorno jec-retorno--erro" role="alert" data-cmp="CMP-028">A consulta fictícia falhou. Os dados continuam indisponíveis.</p>
+    </section>
+
+    <section aria-labelledby="titulo-vazio">
+      <h2 id="titulo-vazio">Sem resultados</h2>
+      <p class="jec-retorno" role="status" data-cmp="CMP-030">Nenhum registro corresponde à consulta fictícia.</p>
+    </section>
+
+    <p><a href="index.html">Abrir protótipo</a></p>
+  </main>
+</body>
+</html>

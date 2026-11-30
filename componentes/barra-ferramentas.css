@@ -1,0 +1,198 @@
+.jec-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jec-espaco-relacionado) var(--jec-espaco-modulo);
+  box-sizing: border-box;
+  min-block-size: var(--jec-altura-barra);
+  padding: var(--jec-espaco-relacionado) var(--jec-espaco-modulo);
+  background: var(--jec-fundo-barra);
+  color: var(--jec-cor-texto);
+  font: var(--jec-peso-semibold) var(--jec-texto-secundario) / var(--jec-altura-linha) var(--jec-fonte);
+}
+
+.jec-barra__grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jec-espaco-relacionado) var(--jec-espaco-compacto);
+  min-inline-size: 0;
+}
+
+.jec-barra__eventos-e-acoes {
+  container: jec-eventos-e-acoes / inline-size;
+  /* Largura dos filtros, do campo de busca, da divisória e dos quatro pares na mesma linha. */
+  flex: 1 1 688px;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--jec-espaco-relacionado) var(--jec-espaco-modulo);
+}
+
+.jec-barra__eventos-e-acoes > .jec-barra__grupo {
+  grid-column: 1 / -1;
+}
+
+.jec-barra .jec-barra__divisoria {
+  display: none;
+  block-size: 20px;
+  margin: 0;
+  border-block-start: 0;
+  border-inline-start: 1px solid var(--jec-borda-discreta);
+}
+
+@container jec-eventos-e-acoes (inline-size >= 688px) {
+  .jec-barra__eventos-e-acoes > .jec-barra__grupo {
+    grid-column: auto;
+  }
+
+  .jec-barra .jec-barra__divisoria {
+    display: block;
+  }
+
+  .jec-barra__eventos {
+    justify-content: center;
+  }
+}
+
+.jec-barra__dividido {
+  display: inline-flex;
+  color: var(--jec-cor-acao);
+}
+
+.jec-barra__dividido--minutar {
+  --jec-cor-acao: var(--jec-cor-minutar);
+  --jec-fundo-acao: var(--jec-fundo-minutar);
+}
+
+.jec-barra__dividido--movimentar {
+  --jec-cor-acao: var(--jec-cor-movimentar);
+  --jec-fundo-acao: var(--jec-fundo-movimentar);
+}
+
+.jec-barra__dividido--intimar {
+  --jec-cor-acao: var(--jec-cor-intimar);
+  --jec-fundo-acao: var(--jec-fundo-intimar);
+}
+
+.jec-barra__dividido--automatizar {
+  --jec-cor-acao: var(--jec-cor-automatizar);
+  --jec-fundo-acao: var(--jec-fundo-automatizar);
+}
+
+.jec-barra__controle {
+  box-sizing: border-box;
+  min-block-size: 24px;
+  border: 1px solid var(--jec-borda-discreta);
+  border-radius: var(--jec-raio-consulta);
+  padding: var(--jec-espaco-relacionado) var(--jec-espaco-compacto);
+  background: var(--jec-fundo-consulta);
+  color: inherit;
+  font: inherit;
+}
+
+.jec-barra :where(button, select):enabled {
+  cursor: pointer;
+}
+
+.jec-barra__controle:disabled {
+  background: #e5e5e5;
+}
+
+.jec-barra__consulta,
+.jec-barra__acao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jec-espaco-relacionado);
+  white-space: nowrap;
+}
+
+.jec-barra__consulta {
+  border-color: transparent;
+  background: transparent;
+  color: var(--jec-cor-consulta-barra);
+}
+
+.jec-barra__controle svg {
+  flex: none;
+  inline-size: var(--jec-icone);
+  block-size: var(--jec-icone);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jec-barra__controle .jec-barra__chevron {
+  inline-size: var(--jec-icone-secundario);
+  block-size: var(--jec-icone-secundario);
+}
+
+.jec-barra__pesquisa {
+  flex: 1 1 100px;
+  min-inline-size: 0;
+  max-inline-size: min(148px, 100%);
+  font-weight: var(--jec-peso-medium);
+}
+
+.jec-barra__pesquisa::placeholder {
+  color: #525252;
+}
+
+.jec-barra__acao {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  background: var(--jec-fundo-acao);
+}
+
+.jec-barra__estrela {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 24px;
+  border-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  padding: 0 var(--jec-espaco-relacionado);
+  background: var(--jec-fundo-estrela);
+}
+
+.jec-barra__estrela svg {
+  inline-size: var(--jec-icone-estrela);
+  block-size: var(--jec-icone-estrela);
+}
+
+/* Abaixo de 572 px, a barra e o painel lateral ficam empilhados. */
+@media (width < 572px) and (height <= 320px) {
+  .jec-barra__controle {
+    min-block-size: 20px;
+    padding-block: 1px;
+  }
+}
+
+.jec-barra :where(button, select):enabled:hover {
+  box-shadow: inset 0 0 0 24px rgb(0 0 0 / 3%);
+}
+
+.jec-barra button:enabled:active {
+  box-shadow: inset 0 0 0 24px rgb(0 0 0 / 5%);
+}
+
+.jec-barra__controle:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.jec-barra__amostra {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 2 * var(--jec-espaco-modulo));
+  border: 1px solid var(--jec-borda-discreta);
+  border-radius: var(--jec-raio-consulta);
+  padding: var(--jec-espaco-modulo);
+  background: var(--jec-fundo-consulta);
+  color: var(--jec-cor-texto);
+  font-weight: var(--jec-peso-medium);
+}

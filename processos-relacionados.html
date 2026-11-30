@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Processos relacionados | Protótipo JEC eproc</title>
+  <link rel="stylesheet" href="design-system.css">
+  <style>
+    body {
+      color: var(--jec-cor-texto);
+      font-family: var(--jec-fonte);
+      overflow-wrap: anywhere;
+    }
+
+    main:has(article:target) article:not(:target) {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article id="incidente">
+      <h1>0000001-00.2026.8.26.0000</h1>
+      <p>Incidente fictício vinculado ao processo 0000000-00.2026.8.26.0000.</p>
+    </article>
+    <article id="recurso">
+      <h1>0000002-00.2026.8.26.0000</h1>
+      <p>Recurso fictício vinculado ao processo 0000000-00.2026.8.26.0000.</p>
+    </article>
+  </main>
+</body>
+</html>
